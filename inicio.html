@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CalcuLAR - Início</title>
+
+  <style>
+    /* Zera as margens padrão do navegador */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #1c1c1c;
+      padding: 20px;
+    }
+
+    /* A "tela do celular" com as pontas arredondadas */
+    main {
+      width: 100%;
+      max-width: 430px;
+      margin: 0 auto;
+      background-color: #f8f9fb;
+      border-radius: 36px;
+      color: #0f172a;
+      overflow: hidden; /* corta o que passar dos cantos arredondados */
+    }
+
+    /* Parte de cima, com o conteúdo da página */
+    .conteudo {
+      padding: 22px 20px 28px;
+    }
+
+    /* Todos os ícones (svg) são desenhados só com contorno */
+    svg {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Topo: nome e capacete */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 26px;
+    }
+
+    .nome {
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .capacete-topo {
+      width: 30px;
+      height: 30px;
+      color: #d9622b;
+    }
+
+    /* Textos de abertura */
+    .eyebrow {
+      color: #c2410c;
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(30px, 9vw, 38px); /* acompanha a tela, entre 30px e 38px */
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: 22px;
+      margin: 30px 0 16px;
+    }
+
+    .subtitulo {
+      font-size: 16px;
+      color: #64748b;
+    }
+
+    /* Botão da localização */
+    .local {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      margin: 22px 0 20px;
+      background: none;
+      border: none;
+      font-size: 17px;
+      font-weight: bold;
+      color: #0f172a;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .local .texto {
+      flex: 1;
+    }
+
+    .local svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .local .pin {
+      color: #d9622b;
+    }
+
+    .local .seta-baixo {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* Campo de busca com a lupa dentro */
+    .busca {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 18px;
+      background-color: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+    }
+
+    .busca svg {
+      width: 22px;
+      height: 22px;
+      color: #475569;
+    }
+
+    .busca input {
+      flex: 1;
+      height: 56px;
+      border: none;
+      background: none;
+      font-size: 17px;
+      color: #0f172a;
+    }
+
+    .busca input:focus {
+      outline: none;
+    }
+
+    .busca:focus-within {
+      outline: 3px solid #d9622b;
+    }
+
+    /* Os três cartões de profissões */
+    .profissoes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .profissoes a {
+      flex: 1 1 100px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      padding: 24px 8px 18px;
+      background-color: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      font-size: 14px;
+      font-weight: bold;
+      color: #0f172a;
+      text-decoration: none;
+    }
+
+    .profissoes svg {
+      width: 30px;
+      height: 30px;
+      color: #d9622b;
+    }
+
+    /* Cartão laranja do orçamento */
+    .orcamento {
+      margin-top: 24px;
+      padding: 22px 20px;
+      background-color: #fff4ed;
+      border: 1px solid #fde0cc;
+      border-radius: 22px;
+    }
+
+    .orcamento h2 {
+      margin: 0 0 12px;
+      font-size: 22px;
+    }
+
+    .orcamento p {
+      font-size: 17px;
+      line-height: 1.5;
+      color: #64748b;
+    }
+
+    /* Cartão branco do projeto */
+    .projeto {
+      padding: 20px;
+      background-color: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 22px;
+    }
+
+    .linha {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      font-size: 16px;
+      color: #64748b;
+    }
+
+    .linha .forte {
+      font-weight: bold;
+      color: #0f172a;
+    }
+
+    .projeto .detalhe {
+      font-size: 16px;
+      line-height: 1.6;
+      color: #64748b;
+    }
+
+    /* Foto */
+    img {
+      width: 100%;
+      border-radius: 18px;
+      display: block;
+    }
+
+    /* Botões */
+    .botao-principal,
+    .botao-secundario {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: 12px;
+      font-size: 17px;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .botao-principal {
+      background-color: #c2410c;
+      color: white;
+    }
+
+    .botao-principal svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .botao-secundario {
+      background-color: white;
+      border: 1px solid #e2e8f0;
+      color: #0f172a;
+    }
+
+    /* Menu de baixo, com 4 opções */
+    nav {
+      display: flex;
+      justify-content: space-around;
+      padding: 14px 10px 16px;
+      background-color: white;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    nav a {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: bold;
+      color: #475569;
+      text-decoration: none;
+    }
+
+    nav svg {
+      width: 26px;
+      height: 26px;
+    }
+
+    /* A opção da página atual fica laranja */
+    nav a.atual {
+      color: #c2410c;
+    }
+
+    /* CELULAR (telas de até 440px): tira a moldura e usa a tela toda */
+    @media (max-width: 440px) {
+      body {
+        padding: 0;
+        background-color: #f8f9fb;
+      }
+
+      main {
+        border-radius: 0;
+      }
+    }
+
+    /* TELAS GRANDES (a partir de 768px): página mais larga */
+    @media (min-width: 768px) {
+      main {
+        max-width: 860px;
+      }
+
+      .conteudo {
+        padding: 28px 40px 40px;
+      }
+
+      img {
+        height: 360px;
+        object-fit: cover; /* corta a foto sem distorcer */
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+
+    <section class="conteudo">
+
+      <header>
+        <p class="nome">CalcuLAR</p>
+
+        <svg class="capacete-topo" viewBox="0 0 32 32">
+          <path d="M5 22v-2a11 11 0 0 1 22 0v2"/>
+          <path d="M13 9v7h6V9"/>
+          <path d="M3 22h26v3H3z"/>
+        </svg>
+      </header>
+
+      <p class="eyebrow">CLIENTE</p>
+      <h1>Olá, usuário!</h1>
+      <p class="subtitulo">O próximo passo da sua obra está aqui.</p>
+
+      <!-- Localização -->
+      <button class="local" type="button">
+        <svg class="pin" viewBox="0 0 24 24">
+          <path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/>
+          <circle cx="12" cy="10" r="2.5"/>
+        </svg>
+        <span class="texto">Belo Horizonte, MG · Santa Efigênia</span>
+        <svg class="seta-baixo" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+
+      <!-- Busca -->
+      <form class="busca">
+        <svg viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="7"/>
+          <path d="m20 20-4-4"/>
+        </svg>
+        <input type="search" placeholder="Qual serviço você precisa?" aria-label="Buscar serviço">
+      </form>
+
+      <!-- Profissões -->
+      <section class="profissoes">
+        <a href="#pedreiro">
+          <svg viewBox="0 0 24 24">
+            <path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/>
+            <path d="M3 9h18M3 15h18M9 3v6M15 9v6M9 15v6"/>
+          </svg>
+          Pedreiro
+        </a>
+        <a href="#pintor">
+          <svg viewBox="0 0 24 24">
+            <path d="M5 3h12a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/>
+            <path d="M18 6h2v5h-9v3"/>
+            <path d="M10 14h2v7h-2z"/>
+          </svg>
+          Pintor
+        </a>
+        <a href="#eletricista">
+          <svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
+          Eletricista
+        </a>
+      </section>
+
+      <!-- Orçamento -->
+      <section class="orcamento">
+        <h2>Quanto pode custar sua obra?</h2>
+        <p>Informe os serviços e o tamanho. Veja uma estimativa para sua região.</p>
+        <a class="botao-principal" href="#orcamento">
+          <svg viewBox="0 0 24 24">
+            <path d="M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/>
+            <path d="M8 7h8"/>
+            <path d="M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/>
+          </svg>
+          Calcular orçamento
+        </a>
+      </section>
+
+      <!-- Projeto em andamento -->
+      <h2>Continue seu projeto</h2>
+      <section class="projeto">
+        <section class="linha">
+          <p>Meu projeto</p>
+          <p class="forte">Sala renovada</p>
+        </section>
+        <p class="detalhe">Pintura, piso e iluminação · 3 serviços</p>
+        <p class="detalhe">Santa Efigênia, Belo Horizonte</p>
+        <a class="botao-secundario" href="#projetos">Ver meus projetos</a>
+      </section>
+
+      <!-- Profissionais -->
+      <h2>Gente que transforma espaços</h2>
+      <img src="foto-quarto.jpg" alt="Quarto vazio e iluminado, recém-reformado">
+      <a class="botao-secundario" href="#profissionais">Encontrar profissionais</a>
+
+    </section>
+
+    <!-- Menu de baixo -->
+    <nav>
+      <a class="atual" href="#inicio">
+        <svg viewBox="0 0 24 24">
+          <path d="M3 11 12 3l9 8"/>
+          <path d="M5 9.5V21h14V9.5"/>
+          <path d="M10 21v-6h4v6"/>
+        </svg>
+        Início
+      </a>
+      <a href="#projetos">
+        <svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        Projetos
+      </a>
+      <a href="#profissionais">
+        <svg viewBox="0 0 24 24">
+          <path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"/>
+          <path d="M2.5 20v-1a6 6 0 0 1 12 0v1"/>
+          <path d="M16 4.5a3.5 3.5 0 0 1 0 6.5"/>
+          <path d="M18.5 14a6 6 0 0 1 3 5v1"/>
+        </svg>
+        Profissionais
+      </a>
+      <a href="#conta">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/>
+          <path d="M4 21v-1a8 8 0 0 1 16 0v1"/>
+        </svg>
+        Minha conta
+      </a>
+    </nav>
+
+  </main>
+</body>
+</html>

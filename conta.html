@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CalcuLAR - Sua conta</title>
+
+  <style>
+    /* Zera as margens padrão do navegador */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #1c1c1c;
+      padding: 20px;
+    }
+
+    /* A "tela do celular" com as pontas arredondadas */
+    main {
+      width: 100%;
+      max-width: 430px;
+      margin: 0 auto;
+      padding: 14px 20px 28px;
+      background-color: #f8f9fb;
+      border-radius: 36px;
+      color: #0f172a;
+    }
+
+    /* Todos os ícones (svg) são desenhados só com contorno */
+    svg {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Topo: botão, nome e capacete */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+
+    header button {
+      width: 56px;
+      height: 56px;
+      border: none;
+      border-radius: 18px;
+      background-color: white;
+      color: #0f172a;
+      cursor: pointer;
+    }
+
+    header button svg {
+      width: 26px;
+      height: 26px;
+      stroke-width: 1.8;
+    }
+
+    .nome {
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    .capacete-topo {
+      width: 56px;      /* mesma largura do botão, para o nome ficar no centro */
+      height: 30px;
+      color: #d9622b;
+    }
+
+    /* Textos de abertura */
+    .eyebrow {
+      color: #c2410c;
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(28px, 8vw, 34px); /* acompanha a tela, entre 28px e 34px */
+      margin-bottom: 10px;
+    }
+
+    .subtitulo {
+      font-size: 17px;
+      line-height: 1.5;
+      color: #64748b;
+      margin-bottom: 20px;
+    }
+
+    /* Botões em formato de pílula (Entrar / Criar conta / Cliente / Profissional) */
+    .pilulas {
+      display: flex;
+      gap: 12px;
+    }
+
+    .pilula {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      background-color: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: bold;
+      color: #0f172a;
+      cursor: pointer;
+    }
+
+    /* A pílula escolhida tem borda laranja e fundo claro */
+    .pilula.ativa {
+      background-color: #fff4ed;
+      border-color: #d9622b;
+    }
+
+    .pilula svg {
+      width: 16px;
+      height: 16px;
+      color: #d9622b;
+    }
+
+    /* Campos de formulário */
+    label {
+      display: block;
+      margin: 24px 0 10px;
+      font-size: 17px;
+      font-weight: bold;
+    }
+
+    input {
+      width: 100%;
+      height: 56px;
+      padding: 0 18px;
+      background-color: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      font-size: 17px;
+      color: #0f172a;
+    }
+
+    input:focus {
+      outline: 3px solid #d9622b;
+    }
+
+    .esqueci {
+      display: block;
+      margin-top: 22px;
+      font-size: 17px;
+      font-weight: bold;
+      color: #c2410c;
+      text-decoration: none;
+    }
+
+    /* Botões grandes de enviar */
+    .botao-principal,
+    .botao-secundario {
+      width: 100%;
+      height: 58px;
+      margin-top: 22px;
+      border-radius: 12px;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .botao-principal {
+      background-color: #c2410c;
+      border: none;
+      color: white;
+    }
+
+    .botao-secundario {
+      background-color: white;
+      border: 1px solid #e2e8f0;
+      color: #0f172a;
+    }
+
+    /* Grupo dos dois formulários: lado a lado se couberem, senão um embaixo do outro */
+    .formularios {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 28px;
+    }
+
+    .formularios form {
+      flex: 1 1 320px;
+    }
+
+    /* Cartão "Primeira vez?" */
+    .cartao {
+      margin-top: 28px;
+      padding: 20px;
+      background-color: #f8f9fb;
+      border: 1px solid #e2e8f0;
+      border-radius: 24px;
+    }
+
+    .cartao h2 {
+      font-size: 22px;
+      margin-bottom: 14px;
+    }
+
+    .cartao p {
+      font-size: 17px;
+      line-height: 1.5;
+      color: #64748b;
+    }
+
+    .cartao label {
+      margin: 18px 0 10px;
+      font-size: 16px;
+    }
+
+    .cartao .pilulas {
+      margin-top: 18px;
+    }
+
+    .cartao .botao-secundario {
+      margin-top: 16px;
+    }
+
+    /* Aviso amarelo */
+    aside {
+      margin-top: 28px;
+      padding: 18px;
+      background-color: #fef9c3;
+      border-radius: 16px;
+    }
+
+    aside h3 {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 17px;
+      margin-bottom: 8px;
+    }
+
+    aside h3 svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    aside p {
+      padding-left: 34px; /* alinha o texto com o título, depois do ícone */
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    /* Texto final */
+    .termos {
+      margin-top: 24px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #64748b;
+    }
+
+    /* CELULAR (telas de até 440px): tira a moldura e usa a tela toda */
+    @media (max-width: 440px) {
+      body {
+        padding: 0;
+        background-color: #f8f9fb;
+      }
+
+      main {
+        border-radius: 0;
+      }
+    }
+
+    /* TELAS GRANDES (a partir de 768px): página mais larga */
+    @media (min-width: 768px) {
+      main {
+        max-width: 860px;
+        padding: 24px 40px 40px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+
+    <header>
+      <button aria-label="Voltar">
+        <svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      </button>
+
+      <p class="nome">CalcuLAR</p>
+
+      <svg class="capacete-topo" viewBox="0 0 32 32">
+        <path d="M5 22v-2a11 11 0 0 1 22 0v2"/>
+        <path d="M13 9v7h6V9"/>
+        <path d="M3 22h26v3H3z"/>
+      </svg>
+    </header>
+
+    <p class="eyebrow">SUA CONTA</p>
+    <h1>Que bom ter você aqui.</h1>
+    <p class="subtitulo">Entre na sua conta ou crie uma em poucos passos.</p>
+
+    <section class="pilulas">
+      <button class="pilula ativa" type="button">
+        <svg viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg>
+        Entrar
+      </button>
+      <button class="pilula" type="button">Criar conta</button>
+    </section>
+
+    <section class="formularios">
+
+      <!-- Formulário de login -->
+      <form>
+        <label for="email-login">E-mail</label>
+        <input id="email-login" type="email">
+
+        <label for="senha-login">Senha</label>
+        <input id="senha-login" type="password">
+
+        <a class="esqueci" href="#esqueci">Esqueci minha senha</a>
+
+        <button class="botao-principal" type="submit">Entrar na minha conta</button>
+      </form>
+
+      <!-- Formulário de cadastro -->
+      <form class="cartao">
+        <h2>Primeira vez? Crie sua conta</h2>
+        <p>Use seu e-mail e uma senha. Você escolhe se quer contratar ou oferecer serviços.</p>
+
+        <label for="nome">Nome completo</label>
+        <input id="nome" type="text">
+
+        <label for="email-cadastro">E-mail para cadastro</label>
+        <input id="email-cadastro" type="email" placeholder="Seu e-mail">
+
+        <label for="senha-cadastro">Crie uma senha</label>
+        <input id="senha-cadastro" type="password" placeholder="Pelo menos 8 caracteres">
+
+        <section class="pilulas">
+          <button class="pilula ativa" type="button">
+            <svg viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg>
+            Cliente
+          </button>
+          <button class="pilula" type="button">Profissional</button>
+        </section>
+
+        <button class="botao-secundario" type="submit">Criar conta de cliente</button>
+      </form>
+
+    </section>
+
+    <aside>
+      <h3>
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M12 11v6"/>
+          <path d="M12 7.5v.01"/>
+        </svg>
+        Vai oferecer serviços?
+      </h3>
+      <p>Escolha Profissional. Depois da conta, complete contato, serviços, região e um par Antes/Depois.</p>
+    </aside>
+
+    <p class="termos">Ao criar a conta, você concorda com os Termos de uso e a Política de privacidade.</p>
+
+  </main>
+</body>
+</html>

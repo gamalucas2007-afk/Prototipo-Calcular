@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CalcuLAR - Perfil profissional</title>
+
+  <style>
+    /* Zera as margens padrão do navegador */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #1c1c1c;
+      padding: 20px;
+    }
+
+    /* A "tela do celular" com as pontas arredondadas */
+    main {
+      width: 100%;
+      max-width: 430px;
+      margin: 0 auto;
+      padding: 14px 20px 28px;
+      background-color: #f8f9fb;
+      border-radius: 36px;
+      color: #0f172a;
+    }
+
+    /* Todos os ícones (svg) são desenhados só com contorno */
+    svg {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Topo: botão, nome e capacete */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+
+    header button {
+      width: 56px;
+      height: 56px;
+      border: none;
+      border-radius: 18px;
+      background-color: white;
+      color: #0f172a;
+      cursor: pointer;
+    }
+
+    header button svg {
+      width: 26px;
+      height: 26px;
+      stroke-width: 1.8;
+    }
+
+    .nome {
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    .capacete-topo {
+      width: 56px;      /* mesma largura do botão, para o nome ficar no centro */
+      height: 30px;
+      color: #d9622b;
+    }
+
+    /* Textos de abertura */
+    .eyebrow {
+      color: #c2410c;
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(28px, 8vw, 34px); /* acompanha a tela, entre 28px e 34px */
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      font-size: 21px;
+      margin: 30px 0 14px;
+    }
+
+    /* Cartão branco (usado em todas as seções) */
+    .cartao {
+      padding: 18px;
+      background-color: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 20px;
+    }
+
+    /* Topo de um cartão com círculo de iniciais e nome */
+    .topo-perfil {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .avatar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+      width: 52px;
+      height: 52px;
+      background-color: #fef9c3;
+      border-radius: 50%; /* 50% deixa a caixa redonda */
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    .topo-perfil h3 {
+      font-size: 16px;
+      margin-bottom: 4px;
+    }
+
+    .topo-perfil p {
+      font-size: 13px;
+      color: #64748b;
+    }
+
+    /* Pílulas (só rótulos, não são botões) */
+    .pilula {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background-color: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    /* A pílula escolhida tem borda laranja e fundo claro */
+    .pilula.ativa {
+      background-color: #fff4ed;
+      border-color: #d9622b;
+      color: #9a3412;
+    }
+
+    .pilula svg {
+      width: 16px;
+      height: 16px;
+      color: #d9622b;
+    }
+
+    .selo {
+      margin: 16px 0;
+    }
+
+    .nota {
+      margin: 16px 0 12px;
+      font-size: 15px;
+      font-weight: bold;
+    }
+
+    .texto {
+      font-size: 16px;
+      line-height: 1.6;
+      color: #64748b;
+    }
+
+    /* Serviços e preços */
+    .servico + .servico {
+      margin-top: 18px;
+    }
+
+    .servico h3 {
+      font-size: 16px;
+      margin-bottom: 14px;
+    }
+
+    .linha {
+      display: flex;
+      justify-content: space-between;
+      font-size: 15px;
+      color: #64748b;
+    }
+
+    .linha .valor {
+      font-weight: bold;
+      color: #0f172a;
+    }
+
+    .dica {
+      margin-top: 10px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #64748b;
+    }
+
+    /* Grupo de pílulas (bairros) */
+    .pilulas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* As duas fotos: Antes na esquerda e Depois na direita */
+    .fotos {
+      display: flex;
+      gap: 12px;
+    }
+
+    .fotos figure {
+      flex: 1;
+    }
+
+    .fotos img {
+      width: 100%;
+      aspect-ratio: 5 / 4;
+      object-fit: cover; /* corta a foto sem distorcer */
+      border-radius: 14px;
+      display: block;
+    }
+
+    .fotos figcaption {
+      margin-top: 10px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .legenda {
+      margin-top: 14px;
+      font-size: 13px;
+      line-height: 1.6;
+      color: #64748b;
+    }
+
+    /* Avaliação do cliente */
+    .depoimento {
+      margin: 12px 0 16px;
+      font-size: 16px;
+      line-height: 1.6;
+      color: #64748b;
+    }
+
+    .foto-avaliacao {
+      width: 100%;
+      border-radius: 14px;
+      display: block;
+    }
+
+    /* Aviso amarelo */
+    aside {
+      margin-top: 28px;
+      padding: 18px;
+      background-color: #fef9c3;
+      border-radius: 16px;
+    }
+
+    aside h3 {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+
+    aside h3 svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    aside p {
+      padding-left: 34px; /* alinha o texto com o título, depois do ícone */
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    /* Botão final */
+    .botao-principal {
+      display: block;
+      margin-top: 18px;
+      padding: 20px;
+      background-color: #c2410c;
+      border-radius: 12px;
+      text-align: center;
+      font-size: 17px;
+      font-weight: bold;
+      color: white;
+      text-decoration: none;
+    }
+
+    /* CELULAR (telas de até 440px): tira a moldura e usa a tela toda */
+    @media (max-width: 440px) {
+      body {
+        padding: 0;
+        background-color: #f8f9fb;
+      }
+
+      main {
+        border-radius: 0;
+      }
+    }
+
+    /* TELAS GRANDES (a partir de 768px): página mais larga */
+    @media (min-width: 768px) {
+      main {
+        max-width: 860px;
+        padding: 24px 40px 40px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+
+    <header>
+      <button aria-label="Voltar">
+        <svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      </button>
+
+      <p class="nome">CalcuLAR</p>
+
+      <svg class="capacete-topo" viewBox="0 0 32 32">
+        <path d="M5 22v-2a11 11 0 0 1 22 0v2"/>
+        <path d="M13 9v7h6V9"/>
+        <path d="M3 22h26v3H3z"/>
+      </svg>
+    </header>
+
+    <p class="eyebrow">CLIENTE • PERFIL PROFISSIONAL</p>
+    <h1>Cuidado em cada detalhe.</h1>
+
+    <!-- Apresentação -->
+    <section class="cartao">
+      <section class="topo-perfil">
+        <p class="avatar">RL</p>
+        <section>
+          <h3>Rafael Lima</h3>
+          <p>Pedreiro e eletricista · Belo Horizonte</p>
+        </section>
+      </section>
+
+      <p class="pilula ativa selo">
+        <svg viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg>
+        Multidisciplinar
+      </p>
+
+      <p class="nota">★ 4,8 · 24 avaliações</p>
+      <p class="texto">Faço assentamento de piso e instalações elétricas. Explico cada etapa e combino os detalhes antes de começar.</p>
+    </section>
+
+    <!-- Serviços e preços -->
+    <h2>Serviços e preços</h2>
+    <section class="cartao">
+      <section class="servico">
+        <h3>Assentamento de piso</h3>
+        <section class="linha">
+          <p>Por metro quadrado</p>
+          <p class="valor">R$ 80 / m²</p>
+        </section>
+        <p class="dica">Porcelanato 60 × 60 cm, base preparada.</p>
+      </section>
+
+      <section class="servico">
+        <h3>Instalação de luminárias</h3>
+        <section class="linha">
+          <p>Valor fixo por serviço</p>
+          <p class="valor">R$ 400</p>
+        </section>
+        <p class="dica">Inclui até 4 peças em pontos existentes. Mão de obra, sem materiais.</p>
+      </section>
+    </section>
+
+    <!-- Onde atende -->
+    <h2>Onde atende</h2>
+    <section class="pilulas">
+      <p class="pilula">Santa Efigênia</p>
+      <p class="pilula">Floresta</p>
+      <p class="pilula">Funcionários</p>
+    </section>
+
+    <!-- Obras -->
+    <h2>Obras que já transformei</h2>
+    <section class="cartao">
+      <section class="fotos">
+        <figure>
+          <img src="rafael-antes.jpg" alt="Sala antes da reforma, com piso antigo">
+          <figcaption>ANTES</figcaption>
+        </figure>
+        <figure>
+          <img src="rafael-depois.jpg" alt="Sala depois da reforma, com piso novo">
+          <figcaption>DEPOIS</figcaption>
+        </figure>
+      </section>
+      <p class="legenda">Sala em Santa Efigênia · piso e iluminação<br>Um mesmo ambiente, antes e depois.</p>
+    </section>
+
+    <!-- Avaliação -->
+    <h2>Quem contratou conta</h2>
+    <section class="cartao">
+      <section class="topo-perfil">
+        <p class="avatar">LA</p>
+        <section>
+          <h3>Lúcia Alves</h3>
+          <p>Serviço: piso e iluminação</p>
+        </section>
+      </section>
+
+      <p class="nota">★★★★★ · 5,0</p>
+      <p class="depoimento">“Explicou tudo com calma e deixou o piso muito bem acabado. Gostei do cuidado com a limpeza.”</p>
+
+      <img class="foto-avaliacao" src="avaliacao-lucia.jpg" alt="Sala finalizada, com piso novo e janela">
+      <p class="legenda">Foto da obra finalizada enviada na avaliação.</p>
+    </section>
+
+    <!-- Aviso -->
+    <aside>
+      <h3>
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M12 11v6"/>
+          <path d="M12 7.5v.01"/>
+        </svg>
+        Compatível com 2 dos 3 serviços
+      </h3>
+      <p>Rafael faz o piso e a iluminação. Para a pintura, escolha mais um profissional.</p>
+    </aside>
+
+    <a class="botao-principal" href="#selecionar">Selecionar Rafael para a obra</a>
+
+  </main>
+</body>
+</html>

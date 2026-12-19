@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CalcuLAR - Avaliação</title>
+
+  <style>
+    /* Zera as margens padrão do navegador */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #1c1c1c;
+      padding: 20px;
+    }
+
+    /* A "tela do celular" com as pontas arredondadas */
+    main {
+      width: 100%;
+      max-width: 430px;
+      margin: 0 auto;
+      padding: 14px 20px 28px;
+      background-color: #f8f9fb;
+      border-radius: 36px;
+      color: #0f172a;
+    }
+
+    /* Todos os ícones (svg) são desenhados só com contorno */
+    svg {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Topo: botão, nome e capacete */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+
+    header button {
+      width: 56px;
+      height: 56px;
+      border: none;
+      border-radius: 18px;
+      background-color: white;
+      color: #0f172a;
+      cursor: pointer;
+    }
+
+    header button svg {
+      width: 26px;
+      height: 26px;
+      stroke-width: 1.8;
+    }
+
+    .nome {
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    .capacete-topo {
+      width: 56px;      /* mesma largura do botão, para o nome ficar no centro */
+      height: 30px;
+      color: #d9622b;
+    }
+
+    h2 {
+      margin: 32px 0 16px;
+      font-size: 21px;
+    }
+
+    /* Avisos coloridos (verde e vermelho) */
+    aside {
+      display: flex;
+      gap: 12px;
+      padding: 16px;
+      border-radius: 16px;
+    }
+
+    aside svg {
+      flex: none;
+      width: 22px;
+      height: 22px;
+    }
+
+    aside h3 {
+      font-size: 15px;
+      margin-bottom: 6px;
+    }
+
+    aside p {
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    aside.verde {
+      background-color: #ecfdf5;
+      border: 1px solid #bbf7d0;
+      color: #166534;
+    }
+
+    aside.vermelho {
+      margin-top: 22px;
+      background-color: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #b91c1c;
+    }
+
+    aside.final {
+      margin-top: 22px;
+    }
+
+    /* Cartão branco */
+    .cartao {
+      padding: 18px;
+      background-color: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 22px;
+    }
+
+    .confirmacao {
+      margin-top: 22px;
+    }
+
+    .topo-perfil {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .avatar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+      width: 52px;
+      height: 52px;
+      background-color: #fef9c3;
+      border-radius: 50%; /* 50% deixa a caixa redonda */
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    .topo-perfil h3 {
+      font-size: 16px;
+      margin-bottom: 4px;
+    }
+
+    .topo-perfil p {
+      font-size: 13px;
+      color: #64748b;
+    }
+
+    /* Linha com texto à esquerda e valor à direita */
+    .linha {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      font-size: 15px;
+      color: #64748b;
+    }
+
+    .linha .valor {
+      font-weight: bold;
+      color: #0f172a;
+    }
+
+    .dica {
+      font-size: 13px;
+      line-height: 1.5;
+      color: #64748b;
+    }
+
+    /* Estrelas da nota */
+    .estrelas {
+      display: flex;
+      justify-content: space-between;
+      padding: 0 10px;
+    }
+
+    .estrela {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      background: none;
+      border: none;
+      font-size: 12px;
+      color: #64748b;
+      cursor: pointer;
+    }
+
+    .estrela svg {
+      width: 40px;
+      height: 40px;
+      fill: #f5b800;
+      stroke: #f5b800;
+    }
+
+    .resultado-nota {
+      margin-top: 22px;
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    /* Campo de texto */
+    label {
+      display: block;
+      margin: 22px 0 12px;
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    textarea {
+      width: 100%;
+      height: 116px;
+      padding: 16px;
+      background-color: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      font-family: Arial, sans-serif;
+      font-size: 17px;
+      line-height: 1.5;
+      color: #0f172a;
+      resize: none;
+    }
+
+    textarea:focus {
+      outline: 3px solid #d9622b;
+    }
+
+    /* Foto anexada */
+    .foto-anexada {
+      width: 100%;
+      aspect-ratio: 16 / 7;
+      object-fit: cover; /* corta a foto sem distorcer */
+      border-radius: 14px;
+      display: block;
+      margin-bottom: 14px;
+    }
+
+    .trocar {
+      display: block;
+      margin-top: 4px;
+      font-size: 13px;
+      font-weight: bold;
+      color: #c2410c;
+      text-decoration: none;
+    }
+
+    /* Botão de enviar */
+    .botao-principal {
+      width: 100%;
+      height: 58px;
+      margin-top: 22px;
+      background-color: #c2410c;
+      border: none;
+      border-radius: 12px;
+      font-size: 17px;
+      font-weight: bold;
+      color: white;
+      cursor: pointer;
+    }
+
+    /* CELULAR (telas de até 440px): tira a moldura e usa a tela toda */
+    @media (max-width: 440px) {
+      body {
+        padding: 0;
+        background-color: #f8f9fb;
+      }
+
+      main {
+        border-radius: 0;
+      }
+    }
+
+    /* TELAS GRANDES (a partir de 768px): página mais larga */
+    @media (min-width: 768px) {
+      main {
+        max-width: 860px;
+        padding: 24px 40px 40px;
+      }
+
+      .estrelas {
+        justify-content: center;
+        gap: 40px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+
+    <header>
+      <button aria-label="Voltar">
+        <svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      </button>
+
+      <p class="nome">CalcuLAR</p>
+
+      <svg class="capacete-topo" viewBox="0 0 32 32">
+        <path d="M5 22v-2a11 11 0 0 1 22 0v2"/>
+        <path d="M13 9v7h6V9"/>
+        <path d="M3 22h26v3H3z"/>
+      </svg>
+    </header>
+
+    <!-- Aviso verde -->
+    <aside class="verde">
+      <svg viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10"/>
+        <path d="m8 12.5 3 3 5-6"/>
+      </svg>
+      <section>
+        <h3>Os dois confirmaram: SIM</h3>
+        <p>Você e Rafael responderam Sim para o mesmo acordo. Agora você pode avaliar o serviço finalizado.</p>
+      </section>
+    </aside>
+
+    <!-- Quem confirmou -->
+    <section class="cartao confirmacao">
+      <section class="topo-perfil">
+        <p class="avatar">RL</p>
+        <section>
+          <h3>Rafael Lima</h3>
+          <p>Sala renovada · piso e iluminação</p>
+        </section>
+      </section>
+
+      <section class="linha">
+        <p>Marina · cliente</p>
+        <p class="valor">Sim ✓</p>
+      </section>
+      <section class="linha">
+        <p>Rafael · prestador</p>
+        <p class="valor">Sim ✓</p>
+      </section>
+
+      <p class="dica">Esta avaliação é só de Rafael. O acordo de Ana continua separado e sem avaliação liberada.</p>
+    </section>
+
+    <form>
+
+      <!-- Nota -->
+      <h2>Sua nota, de 1 a 5</h2>
+      <section class="estrelas">
+        <button class="estrela" type="button" aria-label="1 estrela">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+          1
+        </button>
+        <button class="estrela" type="button" aria-label="2 estrelas">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+          2
+        </button>
+        <button class="estrela" type="button" aria-label="3 estrelas">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+          3
+        </button>
+        <button class="estrela" type="button" aria-label="4 estrelas">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+          4
+        </button>
+        <button class="estrela" type="button" aria-label="5 estrelas">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+          5
+        </button>
+      </section>
+      <p class="resultado-nota">5 de 5 · Excelente</p>
+
+      <!-- Comentário -->
+      <label for="comentario">Conte como foi o serviço</label>
+      <textarea id="comentario" placeholder="Rafael explicou cada etapa, assentou o piso com cuidado e instalou as quatro luminárias. Gostei muito do resultado."></textarea>
+
+      <!-- Foto -->
+      <h2>Foto da obra finalizada *</h2>
+      <section class="cartao">
+        <img class="foto-anexada" src="avaliacao-lucia.jpg" alt="Sala finalizada, com piso novo e janela">
+        <section class="linha">
+          <p>sala-finalizada.jpg</p>
+          <p class="valor">✓ Anexada</p>
+        </section>
+        <a class="trocar" href="#trocar">Trocar foto</a>
+      </section>
+
+      <!-- Aviso vermelho -->
+      <aside class="vermelho">
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M12 7v6"/>
+          <path d="M12 16.5v.01"/>
+        </svg>
+        <section>
+          <h3>Se faltar a foto</h3>
+          <p>“Adicione uma foto da obra finalizada para enviar.” Sem foto, o envio fica bloqueado.</p>
+        </section>
+      </aside>
+
+      <button class="botao-principal" type="submit">Enviar avaliação com foto</button>
+
+    </form>
+
+    <!-- Mensagem de sucesso -->
+    <aside class="verde final">
+      <svg viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10"/>
+        <path d="m8 12.5 3 3 5-6"/>
+      </svg>
+      <section>
+        <h3>Após o envio: avaliação enviada!</h3>
+        <p>Obrigado por compartilhar. Sua nota, comentário e foto ficam associados ao serviço de Rafael.</p>
+      </section>
+    </aside>
+
+  </main>
+</body>
+</html>

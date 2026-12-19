@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CalcuLAR - Contato direto</title>
+
+  <style>
+    /* Zera as margens padrão do navegador */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #1c1c1c;
+      padding: 20px;
+    }
+
+    /* A "tela do celular" com as pontas arredondadas */
+    main {
+      width: 100%;
+      max-width: 430px;
+      margin: 0 auto;
+      padding: 14px 20px 28px;
+      background-color: #f8f9fb;
+      border-radius: 36px;
+      color: #0f172a;
+    }
+
+    /* Todos os ícones (svg) são desenhados só com contorno */
+    svg {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Topo: botão, nome e capacete */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+
+    header button {
+      width: 56px;
+      height: 56px;
+      border: none;
+      border-radius: 18px;
+      background-color: white;
+      color: #0f172a;
+      cursor: pointer;
+    }
+
+    header button svg {
+      width: 26px;
+      height: 26px;
+      stroke-width: 1.8;
+    }
+
+    .nome {
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    .capacete-topo {
+      width: 56px;      /* mesma largura do botão, para o nome ficar no centro */
+      height: 30px;
+      color: #d9622b;
+    }
+
+    /* Textos de abertura */
+    .eyebrow {
+      color: #c2410c;
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(28px, 8vw, 34px); /* acompanha a tela, entre 28px e 34px */
+      margin-bottom: 10px;
+    }
+
+    .subtitulo {
+      margin-bottom: 22px;
+      font-size: 16px;
+      line-height: 1.5;
+      color: #64748b;
+    }
+
+    /* Avisos coloridos (verde e amarelo) */
+    aside {
+      display: flex;
+      gap: 12px;
+      padding: 16px;
+      border-radius: 16px;
+    }
+
+    aside svg {
+      flex: none;
+      width: 22px;
+      height: 22px;
+    }
+
+    aside h3 {
+      font-size: 15px;
+      margin-bottom: 6px;
+    }
+
+    aside p {
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    aside.verde {
+      background-color: #ecfdf5;
+      border: 1px solid #bbf7d0;
+      color: #166534;
+    }
+
+    aside.amarelo {
+      margin-top: 22px;
+      background-color: #fef9c3;
+      color: #0f172a;
+    }
+
+    /* Grupo dos cartões: lado a lado se couberem, senão um embaixo do outro */
+    .contatos {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-top: 22px;
+    }
+
+    .cartao {
+      flex: 1 1 320px;
+      padding: 18px;
+      background-color: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 22px;
+    }
+
+    /* Topo do cartão com círculo de iniciais e nome */
+    .topo-perfil {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .avatar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+      width: 52px;
+      height: 52px;
+      background-color: #fef9c3;
+      border-radius: 50%; /* 50% deixa a caixa redonda */
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    .topo-perfil h2 {
+      font-size: 16px;
+      margin-bottom: 4px;
+    }
+
+    .topo-perfil p {
+      font-size: 13px;
+      color: #64748b;
+    }
+
+    .previa {
+      margin-bottom: 12px;
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    /* Caixa cinza com a mensagem */
+    .mensagem {
+      padding: 16px;
+      background-color: #f3f4f6;
+      border-radius: 16px;
+    }
+
+    .mensagem p {
+      margin-bottom: 12px;
+      font-size: 17px;
+      line-height: 1.5;
+    }
+
+    .mensagem .local {
+      margin-bottom: 0;
+      font-size: 12px;
+      line-height: 1.5;
+      color: #64748b;
+    }
+
+    /* Linha com texto à esquerda e valor à direita */
+    .linha {
+      display: flex;
+      justify-content: space-between;
+      margin: 18px 0 14px;
+      font-size: 14px;
+      color: #64748b;
+    }
+
+    .linha .valor {
+      font-weight: bold;
+      color: #0f172a;
+    }
+
+    /* Botões */
+    .botao-principal,
+    .botao-secundario {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 18px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .botao-principal {
+      background-color: #c2410c;
+      color: white;
+    }
+
+    .botao-principal svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .botao-secundario {
+      margin-top: 22px;
+      background-color: white;
+      border: 1px solid #e2e8f0;
+      color: #0f172a;
+    }
+
+    /* CELULAR (telas de até 440px): tira a moldura e usa a tela toda */
+    @media (max-width: 440px) {
+      body {
+        padding: 0;
+        background-color: #f8f9fb;
+      }
+
+      main {
+        border-radius: 0;
+      }
+    }
+
+    /* TELAS GRANDES (a partir de 768px): página mais larga */
+    @media (min-width: 768px) {
+      main {
+        max-width: 860px;
+        padding: 24px 40px 40px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+
+    <header>
+      <button aria-label="Voltar">
+        <svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      </button>
+
+      <p class="nome">CalcuLAR</p>
+
+      <svg class="capacete-topo" viewBox="0 0 32 32">
+        <path d="M5 22v-2a11 11 0 0 1 22 0v2"/>
+        <path d="M13 9v7h6V9"/>
+        <path d="M3 22h26v3H3z"/>
+      </svg>
+    </header>
+
+    <p class="eyebrow">CLIENTE • CONTATO DIRETO</p>
+    <h1>Agora é hora de conversar.</h1>
+    <p class="subtitulo">Envie uma mensagem para cada profissional. Cada um recebe só os serviços que vai fazer.</p>
+
+    <!-- Aviso verde -->
+    <aside class="verde">
+      <svg viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10"/>
+        <path d="m8 12.5 3 3 5-6"/>
+      </svg>
+      <section>
+        <h3>Estimativa aprovada por você</h3>
+        <p>Total: R$ 3.000. Nenhum acordo foi fechado ainda. São dois contatos separados, sem cobrança pelo app.</p>
+      </section>
+    </aside>
+
+    <!-- Um cartão para cada profissional -->
+    <section class="contatos">
+
+      <section class="cartao">
+        <section class="topo-perfil">
+          <p class="avatar">AS</p>
+          <section>
+            <h2>Ana Souza</h2>
+            <p>Pintura · 40 m²</p>
+          </section>
+        </section>
+
+        <p class="previa">PRÉVIA DA MENSAGEM · (31) 98888-1020</p>
+
+        <section class="mensagem">
+          <p>Olá, Ana! Sou a Marina. Gostaria de conversar sobre meu projeto Sala renovada.</p>
+          <p>Pintura interna: 40 m² × R$ 25/m² = R$ 1.000. Duas demãos, cor branca, paredes preparadas. Mão de obra, sem materiais.</p>
+          <p class="local">Local: Rua Álvares Maciel, 180, apto. 302, Santa Efigênia, Belo Horizonte, MG. Podemos combinar uma visita? O valor é uma estimativa, não um acordo fechado.</p>
+        </section>
+
+        <section class="linha">
+          <p>Estimativa deste contato</p>
+          <p class="valor">R$ 1.000</p>
+        </section>
+
+        <a class="botao-principal" href="#whatsapp-ana">
+          <svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5A8.5 8.5 0 1 1 21 11.5z"/></svg>
+          Abrir WhatsApp de Ana
+        </a>
+      </section>
+
+      <section class="cartao">
+        <section class="topo-perfil">
+          <p class="avatar">RL</p>
+          <section>
+            <h2>Rafael Lima</h2>
+            <p>Piso e iluminação</p>
+          </section>
+        </section>
+
+        <p class="previa">PRÉVIA DA MENSAGEM · (31) 99999-2040</p>
+
+        <section class="mensagem">
+          <p>Olá, Rafael! Sou a Marina. Gostaria de conversar sobre meu projeto Sala renovada.</p>
+          <p>Piso: 20 m² × R$ 80/m² = R$ 1.600, porcelanato 60 × 60 cm. Instalação de 4 luminárias em pontos existentes: 1 serviço fixo de R$ 400. Subtotal: R$ 2.000, sem materiais.</p>
+          <p class="local">Local: Rua Álvares Maciel, 180, apto. 302, Santa Efigênia, Belo Horizonte, MG. Podemos combinar uma visita? O valor é uma estimativa, não um acordo fechado.</p>
+        </section>
+
+        <section class="linha">
+          <p>Estimativa deste contato</p>
+          <p class="valor">R$ 2.000</p>
+        </section>
+
+        <a class="botao-principal" href="#whatsapp-rafael">
+          <svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5A8.5 8.5 0 1 1 21 11.5z"/></svg>
+          Abrir WhatsApp de Rafael
+        </a>
+      </section>
+
+    </section>
+
+    <!-- Aviso amarelo -->
+    <aside class="amarelo">
+      <svg viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10"/>
+        <path d="M12 11v6"/>
+        <path d="M12 7.5v.01"/>
+      </svg>
+      <section>
+        <h3>Tudo combinado diretamente</h3>
+        <p>Negociação, prazo e pagamento acontecem fora do aplicativo. Não há checkout, pagamento ou chat no CalcuLAR.</p>
+      </section>
+    </aside>
+
+    <a class="botao-secundario" href="#projetos">Ir para meus projetos</a>
+
+  </main>
+</body>
+</html>

@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CalcuLAR - Orçamento</title>
+
+  <style>
+    /* Zera as margens padrão do navegador */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #1c1c1c;
+      padding: 20px;
+    }
+
+    /* A "tela do celular" com as pontas arredondadas */
+    main {
+      width: 100%;
+      max-width: 430px;
+      margin: 0 auto;
+      padding: 14px 20px 28px;
+      background-color: #f8f9fb;
+      border-radius: 36px;
+      color: #0f172a;
+    }
+
+    /* Todos os ícones (svg) são desenhados só com contorno */
+    svg {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Topo: botão, nome e capacete */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+
+    header button {
+      width: 56px;
+      height: 56px;
+      border: none;
+      border-radius: 18px;
+      background-color: white;
+      color: #0f172a;
+      cursor: pointer;
+    }
+
+    header button svg {
+      width: 26px;
+      height: 26px;
+      stroke-width: 1.8;
+    }
+
+    .nome {
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    .capacete-topo {
+      width: 56px;      /* mesma largura do botão, para o nome ficar no centro */
+      height: 30px;
+      color: #d9622b;
+    }
+
+    /* Textos de abertura */
+    .eyebrow {
+      color: #c2410c;
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(26px, 8vw, 32px); /* acompanha a tela, entre 26px e 32px */
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: 24px;
+      margin: 28px 0 4px;
+    }
+
+    .subtitulo {
+      font-size: 17px;
+      line-height: 1.5;
+      color: #64748b;
+    }
+
+    /* Campos de formulário */
+    label {
+      display: block;
+      margin: 22px 0 10px;
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    input {
+      width: 100%;
+      height: 54px;
+      padding: 0 18px;
+      background-color: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      font-size: 16px;
+      color: #0f172a;
+    }
+
+    input:focus {
+      outline: 3px solid #d9622b;
+    }
+
+    /* Textinhos de ajuda embaixo dos campos */
+    .dica {
+      margin-top: 10px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #64748b;
+    }
+
+    /* Botões em formato de pílula (os serviços escolhidos) */
+    .pilulas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .pilula {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background-color: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: bold;
+      color: #0f172a;
+      cursor: pointer;
+    }
+
+    /* A pílula escolhida tem borda laranja e fundo claro */
+    .pilula.ativa {
+      background-color: #fff4ed;
+      border-color: #d9622b;
+      color: #9a3412;
+    }
+
+    .pilula svg {
+      width: 16px;
+      height: 16px;
+      color: #d9622b;
+    }
+
+    /* Grupo dos cartões de serviço: lado a lado se couberem, senão um embaixo do outro */
+    .servicos {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-top: 24px;
+    }
+
+    .cartao {
+      flex: 1 1 300px;
+      padding: 20px;
+      background-color: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 22px;
+    }
+
+    .cartao h3 {
+      font-size: 20px;
+      margin-bottom: 14px;
+    }
+
+    .cartao .pilula {
+      display: inline-flex; /* a pílula do cartão não estica */
+      padding: 6px 14px;
+      font-size: 13px;
+      cursor: default;
+    }
+
+    /* Texto final e botão de enviar */
+    .obrigatorio {
+      margin-top: 24px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #64748b;
+    }
+
+    .botao-principal {
+      width: 100%;
+      height: 58px;
+      margin-top: 18px;
+      background-color: #c2410c;
+      border: none;
+      border-radius: 12px;
+      font-size: 17px;
+      font-weight: bold;
+      color: white;
+      cursor: pointer;
+    }
+
+    /* CELULAR (telas de até 440px): tira a moldura e usa a tela toda */
+    @media (max-width: 440px) {
+      body {
+        padding: 0;
+        background-color: #f8f9fb;
+      }
+
+      main {
+        border-radius: 0;
+      }
+    }
+
+    /* TELAS GRANDES (a partir de 768px): página mais larga */
+    @media (min-width: 768px) {
+      main {
+        max-width: 860px;
+        padding: 24px 40px 40px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+
+    <header>
+      <button aria-label="Voltar">
+        <svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      </button>
+
+      <p class="nome">CalcuLAR</p>
+
+      <svg class="capacete-topo" viewBox="0 0 32 32">
+        <path d="M5 22v-2a11 11 0 0 1 22 0v2"/>
+        <path d="M13 9v7h6V9"/>
+        <path d="M3 22h26v3H3z"/>
+      </svg>
+    </header>
+
+    <p class="eyebrow">CLIENTE • ORÇAMENTO / DADOS</p>
+    <h1>Vamos planejar sua obra?</h1>
+    <p class="subtitulo">Escolha um ou mais serviços. Depois, conte o que precisa ser feito.</p>
+
+    <form>
+
+      <label for="projeto">Nome do projeto</label>
+      <input id="projeto" type="text" placeholder="Sala renovada">
+
+      <!-- Serviços escolhidos -->
+      <section class="pilulas">
+        <button class="pilula ativa" type="button">
+          <svg viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg>
+          Pintura
+        </button>
+        <button class="pilula ativa" type="button">
+          <svg viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg>
+          Revestimento
+        </button>
+        <button class="pilula ativa" type="button">
+          <svg viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg>
+          Elétrica
+        </button>
+      </section>
+
+      <p class="dica">3 serviços selecionados. Toque em um serviço para incluir ou retirar.</p>
+
+      <h2>Onde será a obra?</h2>
+
+      <label for="cidade">Cidade e estado *</label>
+      <input id="cidade" type="text" placeholder="Belo Horizonte, MG" required>
+
+      <label for="bairro">Bairro *</label>
+      <input id="bairro" type="text" placeholder="Santa Efigênia" required>
+
+      <p class="dica">Obrigatório para calcular na sua região.</p>
+
+      <!-- Um cartão para cada serviço -->
+      <section class="servicos">
+
+        <section class="cartao">
+          <h3>Pintura de paredes</h3>
+          <p class="pilula ativa">
+            <svg viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg>
+            Preço por m²
+          </p>
+
+          <label for="area-paredes">Área das paredes (m²) *</label>
+          <input id="area-paredes" type="number" min="0" placeholder="40" required>
+          <p class="dica">Pintura interna, duas demãos, cor branca.</p>
+        </section>
+
+        <section class="cartao">
+          <h3>Assentamento de piso</h3>
+          <p class="pilula ativa">
+            <svg viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg>
+            Preço por m²
+          </p>
+
+          <label for="area-piso">Área do piso (m²) *</label>
+          <input id="area-piso" type="number" min="0" placeholder="20" required>
+          <p class="dica">Porcelanato 60 × 60 cm, na sala.</p>
+        </section>
+
+        <section class="cartao">
+          <h3>Instalação de luminárias</h3>
+          <p class="pilula ativa">
+            <svg viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg>
+            Valor fixo pelo serviço
+          </p>
+
+          <label for="luminarias">Quantidade e escopo *</label>
+          <input id="luminarias" type="text" placeholder="4 luminárias em pontos existentes" required>
+          <p class="dica">Um único serviço com 4 peças. Não é preço por m² nem por peça.</p>
+        </section>
+
+      </section>
+
+      <p class="obrigatorio">* Campos obrigatórios. Estimativa de mão de obra, sem materiais.</p>
+
+      <button class="botao-principal" type="submit">Calcular estimativa regional</button>
+
+    </form>
+
+  </main>
+</body>
+</html>

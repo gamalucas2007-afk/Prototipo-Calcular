@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CalcuLAR</title>
+
+  <style>
+    /* Zera as margens padrão do navegador */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #1c1c1c;
+      padding: 20px;
+    }
+
+    /* A "tela do celular" com as pontas arredondadas */
+    main {
+      width: 100%;
+      max-width: 430px;
+      margin: 0 auto;
+      padding: 14px 20px 28px;
+      background-color: #f8f9fb;
+      border-radius: 36px;
+      color: #0f172a;
+    }
+
+    /* Todos os ícones (svg) são desenhados só com contorno */
+    svg {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Topo: botão, nome e capacete */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    header button {
+      width: 56px;
+      height: 56px;
+      border: none;
+      border-radius: 18px;
+      background-color: white;
+      color: #0f172a;
+      cursor: pointer;
+    }
+
+    header button svg {
+      width: 26px;
+      height: 26px;
+      stroke-width: 1.8;
+    }
+
+    .nome {
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    .capacete-topo {
+      width: 56px;      /* mesma largura do botão, para o nome ficar no centro */
+      height: 30px;
+      color: #d9622b;
+    }
+
+    /* Textos */
+    .bemvindo {
+      color: #c2410c;
+      font-size: 14px;
+      font-weight: bold;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(30px, 9vw, 39px); /* nunca menor que 30px nem maior que 39px */
+      line-height: 1.12;
+      margin-bottom: 14px;
+    }
+
+    .subtitulo {
+      font-size: 19px;
+      line-height: 1.5;
+      color: #64748b;
+      margin-bottom: 22px;
+    }
+
+    img {
+      width: 100%;
+      border-radius: 26px;
+      margin-bottom: 26px;
+    }
+
+    h2 {
+      font-size: 19px;
+      margin-bottom: 18px;
+    }
+
+    /* Grupo dos cartões: ficam lado a lado se couberem, senão um embaixo do outro */
+    .opcoes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    /* Cartões de escolha: ícone, texto e seta lado a lado */
+    .cartao {
+      flex: 1 1 300px; /* cresce, encolhe e tem base de 300px */
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 20px 22px;
+      background-color: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 26px;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .cartao .icone {
+      width: 34px;
+      height: 34px;
+      color: #d9622b;
+    }
+
+    .cartao section {
+      flex: 1;
+    }
+
+    .cartao h3 {
+      font-size: 20px;
+      margin-bottom: 4px;
+    }
+
+    .cartao p {
+      font-size: 16px;
+      line-height: 1.45;
+      color: #64748b;
+    }
+
+    .cartao .seta {
+      width: 22px;
+      height: 22px;
+    }
+
+    /* Botão "Já tenho conta" */
+    .entrar {
+      display: block;
+      padding: 20px;
+      background-color: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      text-align: center;
+      font-size: 18px;
+      font-weight: bold;
+      color: #0f172a;
+      text-decoration: none;
+    }
+
+    .aviso {
+      margin-top: 22px;
+      font-size: 16px;
+      line-height: 1.5;
+      color: #64748b;
+    }
+
+    /* CELULAR (telas de até 440px): tira a moldura e usa a tela toda */
+    @media (max-width: 440px) {
+      body {
+        padding: 0;
+        background-color: #f8f9fb;
+      }
+
+      main {
+        border-radius: 0;
+      }
+    }
+
+    /* TELAS GRANDES (a partir de 768px): página mais larga */
+    @media (min-width: 768px) {
+      main {
+        max-width: 860px;
+        padding: 24px 40px 40px;
+      }
+
+      img {
+        height: 360px;
+        object-fit: cover; /* corta a foto sem distorcer */
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+
+    <header>
+      <button aria-label="Voltar">
+        <svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      </button>
+
+      <p class="nome">CalcuLAR</p>
+
+      <svg class="capacete-topo" viewBox="0 0 32 32">
+        <path d="M5 22v-2a11 11 0 0 1 22 0v2"/>
+        <path d="M13 9v7h6V9"/>
+        <path d="M3 22h26v3H3z"/>
+      </svg>
+    </header>
+
+    <p class="bemvindo">BEM-VINDO À CALCULAR</p>
+    <h1>Sua obra começa com uma boa escolha.</h1>
+    <p class="subtitulo">Calcule uma estimativa e encontre quem faz acontecer na sua região.</p>
+
+    <img src="foto-obra.jpg" alt="Mulher e engenheiro analisando a planta de uma obra">
+
+    <h2>Como você quer usar o CalcuLAR?</h2>
+
+    <section class="opcoes">
+    <a class="cartao" href="#cliente">
+      <svg class="icone" viewBox="0 0 32 32">
+        <path d="M4 15 16 4l12 11"/>
+        <path d="M7 13v15h18V13"/>
+        <path d="M13 28v-8a3 3 0 0 1 6 0v8"/>
+      </svg>
+      <section>
+        <h3>Preciso de um profissional</h3>
+        <p>Quero planejar e cuidar da minha obra.</p>
+      </section>
+      <svg class="seta" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+    </a>
+
+    <a class="cartao" href="#profissional">
+      <svg class="icone" viewBox="0 0 32 32">
+        <path d="M5 22v-2a11 11 0 0 1 22 0v2"/>
+        <path d="M13 9v7h6V9"/>
+        <path d="M3 22h26v3H3z"/>
+      </svg>
+      <section>
+        <h3>Sou profissional</h3>
+        <p>Quero mostrar meu trabalho e ser encontrado.</p>
+      </section>
+      <svg class="seta" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+    </a>
+    </section>
+
+    <a class="entrar" href="#entrar">Já tenho conta · Entrar</a>
+
+    <p class="aviso">Do primeiro cálculo ao contato direto. A negociação é sempre entre você e o profissional.</p>
+
+  </main>
+</body>
+</html>

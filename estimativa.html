@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CalcuLAR - Estimativa</title>
+
+  <style>
+    /* Zera as margens padrão do navegador */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #1c1c1c;
+      padding: 20px;
+    }
+
+    /* A "tela do celular" com as pontas arredondadas */
+    main {
+      width: 100%;
+      max-width: 430px;
+      margin: 0 auto;
+      padding: 14px 20px 28px;
+      background-color: #f8f9fb;
+      border-radius: 36px;
+      color: #0f172a;
+    }
+
+    /* Todos os ícones (svg) são desenhados só com contorno */
+    svg {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Topo: botão, nome e capacete */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+
+    header button {
+      width: 56px;
+      height: 56px;
+      border: none;
+      border-radius: 18px;
+      background-color: white;
+      color: #0f172a;
+      cursor: pointer;
+    }
+
+    header button svg {
+      width: 26px;
+      height: 26px;
+      stroke-width: 1.8;
+    }
+
+    .nome {
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    .capacete-topo {
+      width: 56px;      /* mesma largura do botão, para o nome ficar no centro */
+      height: 30px;
+      color: #d9622b;
+    }
+
+    /* Textos de abertura */
+    .eyebrow {
+      color: #c2410c;
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(26px, 8vw, 32px); /* acompanha a tela, entre 26px e 32px */
+      margin-bottom: 10px;
+    }
+
+    .subtitulo {
+      font-size: 17px;
+      line-height: 1.5;
+      color: #64748b;
+    }
+
+    /* Pílula (só um rótulo, não é botão) */
+    .pilula {
+      display: inline-block;
+      margin: 18px 0 20px;
+      padding: 9px 16px;
+      background-color: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    /* Grupo dos cartões de serviço: lado a lado se couberem, senão um embaixo do outro */
+    .servicos {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .cartao {
+      flex: 1 1 300px;
+      padding: 22px 20px;
+      background-color: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 22px;
+    }
+
+    .cartao h3 {
+      font-size: 17px;
+      margin-bottom: 14px;
+    }
+
+    .media {
+      font-size: 13px;
+      color: #64748b;
+      margin-bottom: 16px;
+    }
+
+    /* Linha com o cálculo à esquerda e o valor à direita */
+    .linha {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 16px;
+      color: #64748b;
+    }
+
+    .linha .valor {
+      font-weight: bold;
+      color: #0f172a;
+    }
+
+    /* Cartão escuro do total */
+    .total {
+      margin-top: 18px;
+      padding: 26px 22px;
+      background-color: #0f172a;
+      border-radius: 22px;
+      color: white;
+    }
+
+    .total .rotulo {
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .total .preco {
+      font-size: clamp(36px, 11vw, 46px);
+      margin-bottom: 14px;
+    }
+
+    .total .nota {
+      font-size: 14px;
+      line-height: 1.5;
+      color: #cbd5e1;
+    }
+
+    /* Aviso amarelo */
+    aside {
+      margin-top: 22px;
+      padding: 18px;
+      background-color: #fef9c3;
+      border-radius: 16px;
+    }
+
+    aside h3 {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 17px;
+      margin-bottom: 8px;
+    }
+
+    aside h3 svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    aside p {
+      padding-left: 34px; /* alinha o texto com o título, depois do ícone */
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    /* Botões */
+    .botao-principal,
+    .botao-secundario {
+      display: block;
+      margin-top: 22px;
+      padding: 20px;
+      border-radius: 12px;
+      text-align: center;
+      font-size: 17px;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .botao-principal {
+      background-color: #c2410c;
+      color: white;
+    }
+
+    .botao-secundario {
+      margin-top: 16px;
+      background-color: white;
+      border: 1px solid #e2e8f0;
+      color: #0f172a;
+    }
+
+    /* Cartão "Quando faltam dados regionais" */
+    .sem-dados {
+      margin-top: 22px;
+      padding: 20px;
+      background-color: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 22px;
+    }
+
+    .sem-dados .pilula {
+      margin: 0 0 16px;
+      font-size: 13px;
+    }
+
+    .sem-dados h3 {
+      font-size: 22px;
+      margin-bottom: 12px;
+    }
+
+    .sem-dados p {
+      font-size: 14px;
+      line-height: 1.5;
+      color: #64748b;
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      margin-top: 16px;
+    }
+
+    .links a {
+      font-size: 16px;
+      font-weight: bold;
+      color: #c2410c;
+      text-decoration: none;
+    }
+
+    /* CELULAR (telas de até 440px): tira a moldura e usa a tela toda */
+    @media (max-width: 440px) {
+      body {
+        padding: 0;
+        background-color: #f8f9fb;
+      }
+
+      main {
+        border-radius: 0;
+      }
+    }
+
+    /* TELAS GRANDES (a partir de 768px): página mais larga */
+    @media (min-width: 768px) {
+      main {
+        max-width: 860px;
+        padding: 24px 40px 40px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+
+    <header>
+      <button aria-label="Voltar">
+        <svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      </button>
+
+      <p class="nome">CalcuLAR</p>
+
+      <svg class="capacete-topo" viewBox="0 0 32 32">
+        <path d="M5 22v-2a11 11 0 0 1 22 0v2"/>
+        <path d="M13 9v7h6V9"/>
+        <path d="M3 22h26v3H3z"/>
+      </svg>
+    </header>
+
+    <p class="eyebrow">CLIENTE • ORÇAMENTO / ESTIMATIVA</p>
+    <h1>Uma ideia clara do custo.</h1>
+    <p class="subtitulo">Sala renovada · Santa Efigênia<br>Belo Horizonte, MG</p>
+
+    <p class="pilula">Mão de obra · sem materiais</p>
+
+    <!-- Um cartão para cada serviço -->
+    <section class="servicos">
+
+      <section class="cartao">
+        <h3>Pintura de paredes</h3>
+        <p class="media">Média demonstrativa: R$ 25 / m²</p>
+        <section class="linha">
+          <p>40 m² × R$ 25</p>
+          <p class="valor">R$ 1.000</p>
+        </section>
+      </section>
+
+      <section class="cartao">
+        <h3>Assentamento de piso</h3>
+        <p class="media">Média demonstrativa: R$ 80 / m²</p>
+        <section class="linha">
+          <p>20 m² × R$ 80</p>
+          <p class="valor">R$ 1.600</p>
+        </section>
+      </section>
+
+      <section class="cartao">
+        <h3>Instalação de luminárias</h3>
+        <p class="media">Média demonstrativa: R$ 400 / serviço</p>
+        <section class="linha">
+          <p>1 serviço · 4 luminárias</p>
+          <p class="valor">R$ 400</p>
+        </section>
+      </section>
+
+    </section>
+
+    <!-- Total -->
+    <section class="total">
+      <p class="rotulo">Total estimado</p>
+      <h2 class="preco">R$ 3.000</h2>
+      <p class="nota">Soma dos 3 serviços. Valores apenas demonstrativos, não são pesquisa de mercado.</p>
+    </section>
+
+    <!-- Aviso -->
+    <aside>
+      <h3>
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M12 11v6"/>
+          <path d="M12 7.5v.01"/>
+        </svg>
+        Não é um preço fechado
+      </h3>
+      <p>O valor final depende da visita e da negociação com o profissional. Materiais não incluídos.</p>
+    </aside>
+
+    <a class="botao-principal" href="#profissionais">Buscar profissionais para esta obra</a>
+    <a class="botao-secundario" href="#editar">Editar serviços e medidas</a>
+
+    <!-- Quando não há dados da região -->
+    <section class="sem-dados">
+      <p class="pilula">Quando faltam dados regionais</p>
+      <h3>Ainda não temos base suficiente</h3>
+      <p>Nesse caso, a média e o total não são exibidos. Refine a região ou consulte um profissional.</p>
+      <section class="links">
+        <a href="#regiao">Refinar região</a>
+        <a href="#consultar">Consultar profissional</a>
+      </section>
+    </section>
+
+  </main>
+</body>
+</html>
